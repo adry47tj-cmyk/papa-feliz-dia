@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Día del Padre</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#050505;
+min-height:100vh;
+color:white;
+overflow-y:auto;
+}
+
+.container{
+text-align:center;
+padding:60px 20px;
+max-width:650px;
+margin:auto;
+}
+
+/* CÓDIGO */
+#codigo{
+color:#00ff66;
+font-size:20px;
+font-family:Consolas, monospace;
+white-space:pre-line;
+text-align:center;
+margin-top:20px;
+min-height:220px;
+text-shadow:0 0 8px #00ff66;
+}
+
+/* TITULO */
+h1{
+font-size:3.2rem;
+color:#ffd700;
+text-shadow:0 0 20px #ffd700;
+animation:latido 1.5s infinite;
+font-weight:700;
+display:none;
+}
+
+@keyframes latido{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* MENSAJE */
+#mensaje{
+margin-top:30px;
+font-size:1.3rem;
+line-height:1.8;
+min-height:120px;
+text-align:center;
+}
+
+/* FOTO (AL FINAL) */
+#foto{
+display:none;
+margin:40px auto 0;
+width:220px;
+height:220px;
+border-radius:50%;
+border:5px solid #ffd700;
+box-shadow:0 0 30px #ffd700;
+object-fit:cover;
+}
+
+/* BOTON */
+button{
+margin-top:30px;
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+background:#ffd700;
+color:#000;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* CORAZONES */
+.corazon{
+position:fixed;
+top:100vh;
+color:red;
+font-size:22px;
+animation:flotar linear infinite;
+pointer-events:none;
+}
+
+@keyframes flotar{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<pre id="codigo"></pre>
+
+<h1 id="titulo">❤️ ¡Feliz Día del Padre! ❤️</h1>
+
+<p id="mensaje"></p>
+
+<img src="papa.jpg" id="foto">
+
+<button onclick="toggleMusic()">🎵 Música</button>
+
+</div>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const codigo = `class Papa {
+
+    amor = "Infinito";
+    paciencia = "Eterna";
+    apoyo = "100%";
+
+}
+
+console.log("Compilando recuerdos...");
+
+✓ Primer consejo recibido
+✓ Primer abrazo
+✓ Primer logro compartido
+
+Resultado:
+
+¡¡EL MEJOR PADRE DEL MUNDO!! ❤️`;
+
+let i = 0;
+
+/* AUTO SCROLL */
+function autoScroll(){
+window.scrollTo({
+top: document.body.scrollHeight,
+behavior: "smooth"
+});
+}
+
+/* ESCRIBIR CÓDIGO */
+function escribirCodigo(){
+
+const area = document.getElementById("codigo");
+
+if(i < codigo.length){
+area.innerHTML += codigo.charAt(i);
+i++;
+autoScroll();
+setTimeout(escribirCodigo, 40);
+}else{
+mostrarFinal();
+}
+
+}
+
+/* FINAL */
+function mostrarFinal(){
+
+document.getElementById("titulo").style.display = "block";
+
+const texto =
+"Papá, gracias por enseñarme a nunca rendirme. Gracias por apoyarme en mi carrera y estar siempre conmigo. Todo lo que estoy logrando hoy también es gracias a ti. Te quiero mucho ❤️";
+
+let j = 0;
+const mensaje = document.getElementById("mensaje");
+
+const intervalo = setInterval(()=>{
+
+mensaje.innerHTML += texto.charAt(j);
+j++;
+
+autoScroll();
+
+/* cuando termina el texto, aparece la foto */
+if(j >= texto.length){
+clearInterval(intervalo);
+
+setTimeout(()=>{
+document.getElementById("foto").style.display = "block";
+autoScroll();
+}, 500);
+
+}
+
+},40);
+
+}
+
+/* INICIO */
+window.onload = () => {
+window.scrollTo(0, 0);
+escribirCodigo();
+};
+
+/* CORAZONES */
+function crearCorazon(){
+const corazon = document.createElement("div");
+corazon.classList.add("corazon");
+corazon.innerHTML = "❤️";
+corazon.style.left = Math.random() * 100 + "vw";
+corazon.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>corazon.remove(),7000);
+}
+
+setInterval(crearCorazon, 300);
+
+/* MUSICA */
+const musica = document.getElementById("musica");
+
+function toggleMusic(){
+musica.paused ? musica.play() : musica.pause();
+}
+
+</script>
+
+</body>
+</html>
